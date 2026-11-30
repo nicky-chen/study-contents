@@ -1,6 +1,6 @@
 {
   "version": "1.0.4",
-  "notes": "1.0.4 发布\n\n## 会话记忆（context-mode）十家全接\n- hooks 安装从 claude/codex 扩至十家 agent（gemini/cursor/codebuddy/zcode 配置写入，hermes/pi/opencode/dsh 走捕获 shim）\n- agent 卡片行内摘要（N 会话·M 事件/最近项目/最近活跃），归属匹配复用会话页单一真源\n- 会话行展开改全量事件明细（计数与内容对齐），统计徽标精简至标题行\n\n## 发版前复查修复\n- opencode 配置解析失败不再覆写用户 opencode.json（P0）\n- dsh plugin add 300s 看门狗 + CLI 路径兜底 ~/.local/bin（安装版 GUI PATH 场景）\n- sync_agent hooks 失败回滚 MCP（消除半态）；hermes 卸载清理 __pycache__\n- shims 子进程走 quiet_command（Windows 不闪黑窗）\n- zcode 模型下拉：显式配置的 personal provider 全量入清单（新配未用不再缺失）\n\n## 其他\n- 会话记忆库与全局记忆库卡片/问答入口对齐（问答只在图谱悬浮圆钮）\n- 知识库标题行显示名优化；dist/formatRelativeTime 共享工具\n\n## 10-28 重发包补充\n- 记忆项目作用域：活跃会话目录推断兜底归属（无显式会话上下文时也能落对项目）\n- 启动性能：启动期耗时任务延后执行，消除首屏卡顿\n- 本包为仅 macOS（aarch64 + x86_64）重发包；Windows 1.0.4 待 Windows 机出包后补挂",
+  "notes": "趋势：联网搜索由选定的 Agent 执行，新增数据源添加与热点话题 AI 解读面板，智能分析工具栏重做；接口测试：新增接口与 HAR 录制导入、历史归档与 cURL 生成、场景与数据驱动执行、载荷编辑器、环境配置抽屉；测试：项目 E2E 引擎委派与 ACP 执行器、网页 UI 录制导出 E2E 草稿、页面自动化有头模式；测试助手：支持技能选择、引用值班报告、清理已发送草稿，修复 Claude Code 流式回复重复显示；渠道：句芒终端（Gromang CLI）本地终端渠道替换 Discord 渠道；邮件：Dock 邮箱菜单与发件人头像；安全：安全管控总开关与资源等级准入；日志巡检：内置巡检引擎与本机界面，页头跟随页签切换；设置：Live2D 主题插件下载与管理，授权改为滑动续期；稳定性：修复启动白板、高 DPI 窗口白屏、webui 设置导航与侧栏高亮、DSH 配置保存与打开 401、邮件正文脚本被拦截、搜索委派超时等问题",
   "pub_date": "2026-10-28T03:27:16.085Z",
   "platforms": {
     "windows-x86_64": {
@@ -9,14 +9,14 @@
       "size": 73294468
     },
     "darwin-aarch64": {
-      "url": "https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83-aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOXBhVkEwM3h2QTZscUZ4bE1BRlBxbjVQSzlJeWhoVWs5amRRMVBodGlvNFR3YzRkcmZZS2hLSGtIamNMaHJqTWhFa1JoaUw4dElQdmllT010OXZsMUR4Wk5hcE4xaFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMTU3Mjk5CWZpbGU65Y+l6IqS5pm65YWDLmFwcC50YXIuZ3oKbEMxdW1EMnBxMWpTcGZWZGRZNW5uSitWK3ZRak1TbWFDVGVBYjJ3NDdIK1Zza2dtVUZXRFRjQnBMQ0oxMklGazgxdVZVTWI1Q2kvUnpYVmZFQWR0RGc9PQo=",
-      "size": 76294468
+      "url": "https://gitee.com/nicky-chin/gromang/releases/download/v1.0.5/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83-aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOXBhVkEwM3h2QTN4a3ZWc2V5dVNybjFUODlYanA1aWdvQnRMWDZKVm5ENTNqU1JyQ3h6Z1FNaXpaREJOcWJPY3NnVW1MNHExaG8wVlp1WGJHTE1SY25zVU80cStnOGdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM0NDkzCWZpbGU65Y+l6IqS5pm65YWDLmFwcC50YXIuZ3oKMFJTS2pGNHdqdmZDSUlvNitSYUJvRXpzSWtMbVZ2QTFqZWhhQ0Z6SVVrcERBWkJKUWFVbUhicm9xRHNkV243NzhydFFrVDJyaTZtSnJjSUY1c0RBQ1E9PQo=",
+      "size": 76351967
     },
     "darwin-x86_64": {
-      "url": "https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83-x86_64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOXBhVkEwM3h2QXcxQVN5bzJzZVFVOXhMN3lUNlM3V01GMG04WmkxRTBLaDBKY2VENTlaZHFQNDhpWVg1M3l3UnJrNTkrVFVxZDZuR0tOcmZveUNmWXF4M2ZnTS9nNGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzkzMTU3NzQ5CWZpbGU65Y+l6IqS5pm65YWDLmFwcC50YXIuZ3oKWlJMUTMvQXNCR0hQWk9tY2VBWjcxTjVQYXBKZk9HczlldFB6Yld0Qi93a1pWM1ZoRlJ1azZYZGFvbTVxYTVmd2lJTm9wRVlWNWxzdDBRbmZac3ZkRGc9PQo=",
-      "size": 79385398
+      "url": "https://gitee.com/nicky-chin/gromang/releases/download/v1.0.5/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83-x86_64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUOXBhVkEwM3h2QTJPWWdwdlM3M3lFanlOUmJpU3NRT3pHNXVRUzc4dmMzVG80OXZGSUpKSCttVUYrQUxyNktQRGRQVncxLzYzN08reURISkJhd2tDMk1lL1A1WThHR2dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDM0OTMzCWZpbGU65Y+l6IqS5pm65YWDLmFwcC50YXIuZ3oKK0hJT2dMd1I5dmVSR0UxTEM3WHV0c2JTL2prRjlWbGhPaVNkT2UvVXBENzlySXgxNDVtd2c1emNsZHBSMFFaSkVoZUJ2RDZ4b3ZmaFBkS0hjRVJYQmc9PQo=",
+      "size": 79404933
     }
   },
   "petThemes": {
