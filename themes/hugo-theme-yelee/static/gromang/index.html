@@ -86,17 +86,16 @@
      左上角悬浮（top 20 / left 24），无导航条、无背景、无交互 */
   .brand {
     position: fixed; top: 20px; left: 24px; z-index: 10;
-    display: inline-flex; align-items: center; gap: 8px;
-    height: 34px; /* 与右上 .gitee-corner 同高同 top，两侧严格同一水平线 */
+    display: inline-flex; align-items: center; gap: 10px;
+    height: 48px; /* 与右上 .gitee-corner 同高同 top，两侧严格同一水平线 */
   }
-  .brand .diamond {
-    display: flex; align-items: center; justify-content: center;
-    width: 22px; height: 22px; font-size: 16px; line-height: 1;
-    background: linear-gradient(135deg, #00e5ff, #8b5cf6);
-    -webkit-background-clip: text; background-clip: text;
-    -webkit-text-fill-color: transparent; color: transparent;
-    animation: brand-pulse 3s ease-in-out infinite;
+  /* 参考 codebuddy.cn：32px 方形图标，静态；hover 放大 1.1 并微转 -5°（0.3s） */
+  .brand .logo {
+    display: block; width: 32px; height: 32px; border-radius: 8px;
+    transition: transform .3s ease;
   }
+  .brand:hover .logo { transform: scale(1.1) rotate(-5deg); }
+  /* 页内菱形装饰（弹窗标题、特色功能标签）共用的呼吸 */
   @keyframes brand-pulse {
     0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(139, 92, 246, 0.3); }
     50% { opacity: 0.4; text-shadow: 0 0 4px rgba(139, 92, 246, 0.1); }
@@ -111,7 +110,7 @@
   /* ---------- 右上角悬浮入口组：全部功能 + Gitee 仓库（与左上品牌对称） ---------- */
   .corner-nav {
     position: fixed; top: 20px; right: 24px; z-index: 10;
-    height: 34px;
+    height: 48px; /* 与左侧 .brand 同高同 top */
     display: inline-flex; align-items: center; gap: 18px;
   }
   .all-feat-btn {
@@ -601,7 +600,7 @@
 </div>
 
 <!-- 顶部品牌：授权页 .success-brand 同款（左上角悬浮，替换原导航条） -->
-<div class="brand"><span class="diamond">◆</span><span class="title">句芒智元</span></div>
+<div class="brand"><img class="logo" src="brand-icon.png" alt="" width="22" height="22"><span class="title">句芒智元</span></div>
 
 <!-- 右上角入口组：文档 + 全部功能 + Gitee 仓库（与左上品牌对称） -->
 <div class="corner-nav">
@@ -741,10 +740,10 @@
       <div class="hero-shot">
         <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="句芒智元界面截图">
           <img class="shot slide active" src="shots/1.png" alt="句芒智元 · 会话主界面：桌旁伴侣与多会话 HUD" loading="eager" decoding="async">
-          <img class="shot slide" src="shots/2.png" alt="句芒智元 · 界面截图 2" loading="lazy" decoding="async">
-          <img class="shot slide" src="shots/3.png" alt="句芒智元 · 界面截图 3" loading="lazy" decoding="async">
-          <img class="shot slide" src="shots/4.png" alt="句芒智元 · 界面截图 4" loading="lazy" decoding="async">
-          <img class="shot slide" src="shots/5.png" alt="句芒智元 · 界面截图 5" loading="lazy" decoding="async">
+          <img class="shot slide" src="shots/2.png" alt="句芒智元 · 记忆图谱：跨 Agent 的记忆关联网络" loading="lazy" decoding="async">
+          <img class="shot slide" src="shots/3.png" alt="句芒智元 · 智能化测试：页面测试助手对官网做冒烟测试" loading="lazy" decoding="async">
+          <img class="shot slide" src="shots/4.png" alt="句芒智元 · 日志巡检：值班报告、钉钉消息监控与生产日志问题" loading="lazy" decoding="async">
+          <img class="shot slide" src="shots/5.png" alt="句芒智元 · 桌面伴侣：多套桌宠形象主题一键换装" loading="lazy" decoding="async">
         </div>
         <div class="car-controls">
           <button class="car-btn prev" type="button" id="car-prev" aria-label="上一张">‹</button>
