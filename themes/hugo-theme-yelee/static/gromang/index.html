@@ -233,6 +233,23 @@
   @media (max-width: 1199px) {
     .hero-copy { transform: none; }
   }
+  /* 平板及以下：hero 单列堆叠（文案在上、截图在下），否则两列硬挤会把
+     整页撑出横向滚动 */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); width: calc(100% - 40px); padding-top: 32px; gap: 32px; }
+    .hero .sub { font-size: 16px; }
+    .wrap { padding: 0 20px; }
+    #features .wrap { max-width: none; }
+    .tabs { gap: 0; }
+    .tab { padding: 10px 12px 12px; font-size: 14px; }
+    .lead, #features .lead { max-width: none; font-size: 14px; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 32px; }
+    .btn { height: 46px; padding: 0 16px; font-size: 14px; }
+    .dl-row { gap: 10px; }
+    .agents-block .agents-row { grid-template-columns: repeat(4, auto); column-gap: 12px; justify-content: space-between; }
+  }
 
   .hero-copy { position: relative; z-index: 10; text-align: left; }
   @media (min-width: 1200px) { .hero-copy { transform: translate(2px, -28px); } }
@@ -402,7 +419,7 @@
   /* hero 底部向下引导：浮动箭头提示下方还有特色功能介绍（tab 区），
      点击锚点滚到 #features（html 已开 scroll-behavior: smooth） */
   .scroll-hint {
-    display: flex; justify-content: center; margin-top: 36px;
+    display: flex; justify-content: center; margin-top: 28px;
     color: var(--page-muted); opacity: .85; transition: color .15s ease;
   }
   .scroll-hint:hover { color: var(--page-fg); }
@@ -414,6 +431,9 @@
   @media (prefers-reduced-motion: reduce) {
     .scroll-hint svg { animation: none; }
   }
+  /* 键盘切 tab 保留焦点环，鼠标点击 / 锚点直达不显示 */
+  .tab:focus { outline: none; }
+  .tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 6px; }
 
   /* 适配的编码代理图标行（名单 = 客户端记忆面板「存储 Agent」下拉的运行时
      注册表全集，按字母序 6 个一排、两排列对齐；图标拷贝自 gromang
@@ -428,24 +448,28 @@
 
   /* ---------- Sections ---------- */
   section { padding: 76px 0 0; }
+  #features { padding-top: 44px; }
   h2 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; text-align: center; }
   .lead { margin: 10px auto 0; max-width: 560px; color: var(--page-muted); text-align: center; }
 
   /* ---------- 功能模块 Tab ---------- */
+  /* 功能区比其他 section 宽一档（1180px）：三张卡各 ~370px，90–100 字的
+     正文不至于挤成碎行；tab 下边线只到卡片宽度，不横贯整行 */
+  #features .wrap { max-width: 1180px; }
   .tabs {
     display: flex; justify-content: center; flex-wrap: wrap; gap: 4px;
-    border-bottom: 1px solid var(--border); margin-bottom: 30px;
+    border-bottom: 1px solid var(--border); margin-bottom: 22px;
   }
   .tab {
     appearance: none; background: none; border: 0; cursor: pointer;
-    position: relative; padding: 10px 16px 12px;
-    font: inherit; font-size: 14.5px; font-weight: 500; color: var(--page-muted);
+    position: relative; padding: 10px 18px 12px;
+    font: inherit; font-size: 15px; font-weight: 500; color: var(--page-muted);
     transition: color .15s;
   }
   .tab:hover { color: var(--page-fg); }
   .tab[aria-selected="true"] { color: var(--page-fg); font-weight: 600; }
   .tab[aria-selected="true"]::after {
-    content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px;
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 2px;
     border-radius: 2px;
     background: linear-gradient(to right, #3b82f6, #06b6d4); /* 与下载主按钮同一渐变 */
   }
@@ -455,22 +479,27 @@
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: none; }
   }
+  #features .lead { max-width: 680px; font-size: 14.5px; }
 
-  .feats { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  /* 卡片：等高拉伸，标题与正文间留出呼吸，hover 轻微抬底色 */
+  .feats { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
   .feat {
-    padding: 16px 18px; border-radius: var(--radius);
+    padding: 20px 22px 22px; border-radius: var(--radius);
     border: 1px solid var(--border); background: var(--card);
+    transition: background .15s ease, border-color .15s ease;
   }
-  .feat h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 5px; }
+  .feat:hover { background: var(--card-hover); border-color: var(--border-strong); }
+  .feat h3 { font-size: 15.5px; font-weight: 600; margin-bottom: 10px; }
   .feat h3 .k {
     display: inline-block; width: 7px; height: 7px; margin-right: 8px;
     border-radius: 2px; background: linear-gradient(135deg, #3b82f6, #06b6d4);
     vertical-align: middle;
   }
-  .feat p { font-size: 13px; color: var(--page-muted); }
-  .feat p b { color: var(--page-fg); }
+  /* 正文 13.5px / 1.8 行距：两个加粗要点之间靠分号断句，行距稍松才读得出节奏 */
+  .feat p { font-size: 13.5px; line-height: 1.8; color: var(--page-muted); }
+  .feat p b { color: var(--page-fg); font-weight: 600; }
 
-  .more { margin-top: 16px; text-align: center; font-size: 13px; }
+  .more { margin-top: 22px; text-align: center; font-size: 13px; }
   .more span {
     display: inline-block; margin: 4px 4px 0; padding: 2px 10px;
     border: 1px solid rgba(59, 130, 246, 0.32); border-radius: 999px;
@@ -516,7 +545,7 @@
 
   @media (max-width: 720px) {
     .feats { grid-template-columns: 1fr; }
-    .agents-block .agents-row { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+    .feat { padding: 18px 18px 20px; }
   }
 </style>
 </head>
@@ -565,7 +594,7 @@
     <div class="hero-grid">
       <div class="hero-copy">
         <h1>让所有 AI Agent<br>都不需要人值守</h1>
-        <p class="sub">主流 Agent，一个应用接管：权限秒批、定时巡检、手机远程审批；供应商路由一键切换，顺手干了 CC Switch 的活；AI Neuron 牛人技能一键装，桌面伴侣常驻桌角，经验沉淀越用越懂你，网页上的活也接走。</p>
+        <p class="sub">主流 Agent，一个应用接管：权限秒批、定时巡检、手机远程审批；供应商路由一键切换，顺手干了 CC Switch 的活；AI Neuron 牛人技能一键装，桌面伴侣常驻桌角，经验沉淀越用越懂你，页面、项目、接口的测试也交给它。</p>
         <p class="meta"><span id="meta-version">v1.0.4</span> · <span id="pub-date">2026-10-28</span> 发布 · 支持 macOS 与 Windows</p>
 
         <div class="dl-row" id="download">
@@ -579,10 +608,10 @@
             <div class="dl-menu">
               <div class="dl-menu-panel" role="menu">
                 <a class="dl-item" id="dl-mac-arm" role="menuitem" href="https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_aarch64.dmg">
-                  <span id="lbl-mac-arm">M 系列芯片 · ˜90M</span><span class="tag rec" id="tag-mac-arm"></span>
+                  <span id="lbl-mac-arm">M 系列芯片 · ˜73M</span><span class="tag rec" id="tag-mac-arm"></span>
                 </a>
                 <a class="dl-item" id="dl-mac-x64" role="menuitem" href="https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x86_64.dmg">
-                  <span id="lbl-mac-x64">Intel 芯片 · ˜95M</span><span class="tag" id="tag-mac-x64"></span>
+                  <span id="lbl-mac-x64">Intel 芯片 · ˜76M</span><span class="tag" id="tag-mac-x64"></span>
                 </a>
               </div>
             </div>
@@ -598,7 +627,7 @@
             <div class="dl-menu">
               <div class="dl-menu-panel" role="menu">
                 <a class="dl-item" id="dl-win-item" role="menuitem" href="https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x64-setup-x86_64.exe">
-                  <span id="lbl-win">.exe 安装包（x64） · ˜80M</span>
+                  <span id="lbl-win">.exe 安装包（x64） · ˜70M</span>
                 </a>
               </div>
             </div>
@@ -633,14 +662,14 @@
           <div class="items">
             <a href="#tab-sentinel">智能哨兵</a><span aria-hidden="true">·</span>
             <a href="#tab-memory">经验沉淀</a><span aria-hidden="true">·</span>
-            <a href="#tab-browser">网页自动化</a>
+            <a href="#tab-browser">智能化测试</a>
           </div>
         </div>
       </div>
 
       <div class="hero-shot">
         <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="句芒智元界面截图">
-          <img class="shot slide active" src="shots/1.png" alt="句芒智元 · 界面截图 1" loading="eager" decoding="async">
+          <img class="shot slide active" src="shots/1.png" alt="句芒智元 · 会话主界面：桌旁伴侣与多会话 HUD" loading="eager" decoding="async">
           <img class="shot slide" src="shots/2.png" alt="句芒智元 · 界面截图 2" loading="lazy" decoding="async">
           <img class="shot slide" src="shots/3.png" alt="句芒智元 · 界面截图 3" loading="lazy" decoding="async">
           <img class="shot slide" src="shots/4.png" alt="句芒智元 · 界面截图 4" loading="lazy" decoding="async">
@@ -665,7 +694,7 @@
       <div class="tabs" role="tablist" aria-label="功能模块">
         <button class="tab" type="button" role="tab" id="tab-sentinel" aria-controls="panel-sentinel" aria-selected="true">智能哨兵</button>
         <button class="tab" type="button" role="tab" id="tab-memory" aria-controls="panel-memory" aria-selected="false">经验沉淀</button>
-        <button class="tab" type="button" role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false">网页自动化</button>
+        <button class="tab" type="button" role="tab" id="tab-browser" aria-controls="panel-browser" aria-selected="false">智能化测试</button>
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-sentinel" aria-labelledby="tab-sentinel">
@@ -711,23 +740,23 @@
       </div>
 
       <div class="tab-panel" role="tabpanel" id="panel-browser" aria-labelledby="tab-browser" hidden>
-        <p class="lead">两条路任选：让 Agent 现场观察着干，或自己录一遍、之后零 token 确定性回放——登录态、参数、定时回归全套齐。</p>
+        <p class="lead">三台引擎覆盖从网址到接口的整条链路：用自然语言描述测试目标，Agent 驱动执行；录制缓存零模型回放，页面变了自动自愈重录。</p>
         <div class="feats">
           <div class="feat">
-            <h3><span class="k"></span>观察 → 行动循环</h3>
-            <p><b>快照为据</b>：以页面快照为事实依据构建定位再操作，不靠盲猜选择器；<b>失败自愈</b>：动作前后都有观察，点错率低、错了能自己纠正。</p>
+            <h3><span class="k"></span>页面测试</h3>
+            <p><b>网址即测</b>：面向任意网址做黑盒测试——登录、表单、页面跳转与可见结果，无需项目目录；<b>录制零模型回放</b>：自己操作一遍录成可回放流程，回放不耗模型，页面变化自动自愈重录，截图与操作记录全程留证。</p>
           </div>
           <div class="feat">
-            <h3><span class="k"></span>手动录制 · 回放</h3>
-            <p><b>录一遍就能重跑</b>：自己操作浏览器，拾取模式点选元素插检查点，录成可回放的 E2E 流程；<b>零 token 回归</b>：确定性重放不派 Agent，页面不变结果恒定，断言编辑器改期望值即可，一条流程还能 × N 行参数跑数据驱动。</p>
+            <h3><span class="k"></span>项目测试</h3>
+            <p><b>用例进仓库</b>：面向项目目录规划业务流程、生成 E2E 脚本、跑回归，交付可复用文件与真实报告；<b>失败自修</b>：分析失败原因并修复测试，本地项目自动起 dev server，一条流程 × N 行参数跑数据驱动。</p>
           </div>
           <div class="feat">
-            <h3><span class="k"></span>登录态 · 调度</h3>
-            <p><b>登录态快照</b>：cookies 与 localStorage 按站点存快照（最小权限），回放任务绑定注入，免反复登录；<b>定时回归</b>：回放任务挂计划调度、带执行历史，CI 可导出 Playwright 脚本或原生运行器，失败自动留诊断包一键出 Bug 单。</p>
+            <h3><span class="k"></span>接口测试</h3>
+            <p><b>HAR 录制起手</b>：操作页面即捕获接口请求生成套件，编排 HTTP 请求验证参数、鉴权、响应断言与变量传递；<b>业务链路巡检</b>：支持数据驱动、Mock、契约校验与接口变更选测，定时巡检异常置顶。</p>
           </div>
         </div>
         <p class="more">
-          <span>录制 · 回放</span><span>零 token 回归</span><span>数据驱动</span><span>登录态快照</span><span>CI 双轨导出</span><span>失败诊断包</span>
+          <span>页面 · 项目 · 接口</span><span>自然语言描述目标</span><span>零模型回放</span><span>自愈重录</span><span>数据驱动</span><span>定时回归</span><span>登录态快照</span>
         </p>
       </div>
     </div>
@@ -786,8 +815,8 @@
           <p>事实进记忆、套路进技能：自动反思提取、外部会话收割、轨迹蒸馏成技能，再经 MCP 外挂给任意 CLI 共用。</p>
         </a>
         <a class="feat-card hl" href="#tab-browser">
-          <h4>网页自动化<span class="feat-tag">特色</span></h4>
-          <p>Agent 现场观察行动，或手动录制后零 token 确定性回放：登录态快照、数据驱动、定时回归与 CI 导出双轨，网页上的活和 E2E 测试一起交出去。</p>
+          <h4>智能化测试<span class="feat-tag">特色</span></h4>
+          <p>页面、项目、接口三台引擎：自然语言描述测试目标，Agent 驱动执行；录制缓存零模型回放，页面变了自动自愈重录，用例和报告都能交付。</p>
         </a>
       </div>
 
@@ -858,6 +887,7 @@
       if (btn) btn.addEventListener('click', function () {
         if (location.hash !== '#tab-' + t) history.pushState(null, '', '#tab-' + t);
         selectTab(t);
+        btn.blur(); // 鼠标点完不残留焦点环；键盘用户仍有 :focus-visible
       });
     });
     window.addEventListener('hashchange', function () {
@@ -954,14 +984,15 @@
        exe 直读 windows-x86_64 条目（Tauri 产物名带目标三元组后缀，如
        …_x64-setup-x86_64.exe，按短名推导会 404）；dmg 无条目，按发版
        命名规则推导：句芒智元_{版本}_aarch64.dmg / _x86_64.dmg。
-       文件大小统一展示 <100M，不再实时探测。 */
+       文件大小读 updater.json 各平台 size（字节），四舍五入到 MB 展示；
+       dmg 条目无 size 时沿用同架构 tar.gz 的 size（体积接近，前缀 ˜ 表示约）。 */
     var $ = function (id) { return document.getElementById(id); };
     var UPDATER_API = 'https://api.gitee.com/api/v5/repos/nicky-chin/gromang/contents/updater.json';
 
     var dl = {
-      arm:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_aarch64.dmg' },
-      x64:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x86_64.dmg' },
-      win:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x64-setup-x86_64.exe' },
+      arm:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_aarch64.dmg', size: 76294468 },
+      x64:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x86_64.dmg', size: 79385398 },
+      win:   { ver: '1.0.4', url: 'https://gitee.com/nicky-chin/gromang/releases/download/v1.0.4/%E5%8F%A5%E8%8A%92%E6%99%BA%E5%85%83_1.0.4_x64-setup-x86_64.exe', size: 73294468 },
       latestTag: 'v1.0.4',
       pubDate: '2026-10-28'
     };
@@ -970,7 +1001,14 @@
 
     function setLabel(id, base, size) {
       var el = $(id);
-      if (el) el.textContent = base + ' · ' + size;
+      if (el) el.textContent = base + (size ? ' · ' + size : '');
+    }
+
+    // 字节 → 「˜73M」（四舍五入到整数 MB）；无 size 时返回空串不展示
+    function fmtSize(bytes) {
+      var n = Number(bytes);
+      if (!n || !isFinite(n) || n <= 0) return '';
+      return '˜' + Math.round(n / 1048576) + 'M';
     }
 
     // 把 dl 状态写回 DOM；UA 识别结果与发版数据无论谁先到达都收敛到同一渲染
@@ -981,9 +1019,9 @@
       if ($('dl-win-item')) $('dl-win-item').href = dl.win.url;
       if ($('meta-version')) $('meta-version').textContent = dl.latestTag;
       if ($('pub-date')) $('pub-date').textContent = dl.pubDate;
-      setLabel('lbl-mac-arm', 'M 系列芯片', '˜90M');
-      setLabel('lbl-mac-x64', 'Intel 芯片', '˜95M');
-      setLabel('lbl-win', '.exe 安装包（x64）', '˜80M');
+      setLabel('lbl-mac-arm', 'M 系列芯片', fmtSize(dl.arm.size));
+      setLabel('lbl-mac-x64', 'Intel 芯片', fmtSize(dl.x64.size));
+      setLabel('lbl-win', '.exe 安装包（x64）', fmtSize(dl.win.size));
 
       var banner = $('detectBanner'), label = $('detectText');
       if (os === 'mac' && pickedArch) {
@@ -1012,13 +1050,14 @@
       if (!u || !u.version || !armUrl) return false;
       var base = armUrl.replace(/[^/]*$/, ''); // 发版下载目录（…/download/v1.0.4/）
       var enc = encodeURIComponent;
-      dl.arm = { ver: u.version, url: base + enc('句芒智元_' + u.version + '_aarch64.dmg') };
-      dl.x64 = { ver: u.version, url: base + enc('句芒智元_' + u.version + '_x86_64.dmg') };
+      var sizeOf = function (k) { return (plat[k] || {}).size; };
+      dl.arm = { ver: u.version, url: base + enc('句芒智元_' + u.version + '_aarch64.dmg'), size: sizeOf('darwin-aarch64') };
+      dl.x64 = { ver: u.version, url: base + enc('句芒智元_' + u.version + '_x86_64.dmg'), size: sizeOf('darwin-x86_64') };
       // exe 直读 windows-x86_64 条目（产物名带 -x86_64 后缀，推导必错）；
       // 个别版本缺该条目时退回短名推导兜底
       var winUrl = (plat['windows-x86_64'] || {}).url;
       dl.win = winUrl
-        ? { ver: u.version, url: winUrl }
+        ? { ver: u.version, url: winUrl, size: sizeOf('windows-x86_64') }
         : { ver: u.version, url: base + enc('句芒智元_' + u.version + '_x64-setup.exe') };
       dl.latestTag = 'v' + u.version;
       var d = String(u.pub_date || '');

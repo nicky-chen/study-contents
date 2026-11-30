@@ -193,4 +193,4 @@
 | 值班报告（dutyctl 约定） | `~/.bidding-oncall/reports/` |
 
 - 返回[使用者文档索引](./index.md)
-- 姊妹篇：[页面测试](./page-testing.md)——网页上的活也交出去，值守就不止盯终端了
+- 姊妹篇：[智能化测试](./page-testing.md)——页面、项目、接口的测试也交出去，值守就不止盯终端了
